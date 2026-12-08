@@ -1,0 +1,12 @@
+# 6-second storm ambience: wind bed + rain + distant thunder rolls
+seed 7
+wind 6s | vol .7
+rain 6s | vol .5
+thunder =
+  noise brown 3 | lp 400>80 | env .3 2.6 | vol 1.6
+  noise crackle 1 | lp 2k | env .05 .9 | vol .8
+  | verb .8 .4
+thunder @ 1.2 | pan -.4
+thunder @ 4 | pitch -3 | vol .7 | pan .5
+| len 6 | fade in .5 out 1
+out ambience.wav

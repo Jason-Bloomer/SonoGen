@@ -1,0 +1,8 @@
+# remix an existing file: chop & reorder, stutter, reverse swell, tape stop
+src = load song.wav | cut 0 2.18
+src | chop 8 1 2 1 2 5 _ 7 8
+src | cut .545 .64 | repeat 6 | vol 0>1 @ 2.18
+src | rev | verb .9 .6 | rev | cut -1.2 | vol .6 @ 2.6
+src | cut 0 1.09 | pitch 0>-30 @ 3.82
+| norm -1db
+out remix.wav

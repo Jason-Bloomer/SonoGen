@@ -1,0 +1,55 @@
+sono — headless audio sketchpad for LLMs. Write a tiny script, get a .wav plus a text "hearing" report.
+USAGE  sono FILE.sono | sono -e 'SCRIPT' | sono - (stdin) | sono help [presets]     flags: -v (spectrogram on every out) -q
+
+SCRIPT  one statement per line (or split with ;). # comments.
+  name = EXPR              define a reusable sound (lazy + cached)
+  name =                   block: indented lines below are LAYERS mixed together
+    EXPR [@ time]            a layer, optionally starting later
+    | fx ...                 a line starting with | processes the whole block
+  EXPR [@ time]            top-level line = a layer of the main mix
+  | fx ...                 top-level | line = master effects on the main mix
+  out [EXPR] [f.wav] [mono 24 32]   render main (or any sound/expression); prints the hearing report
+  info [EXPR]              report incl. ASCII spectrogram, no file (e.g. `info kick | pitch 3`)
+  bpm 120 · rate 44100 · seed 1
+
+EXPR
+  gen args | fx args | fx   chain           A + B      mix (layer)
+  A then B                  B starts where A's nominal length ends (tails overlap naturally)
+  A @ .5   (or `at .5`)     delay start     ( ... )   group
+  precedence: | and @ bind tightest, then +, then `then`:  a|x + b|y  ==  (a|x)+(b|y)
+  name [C4] [.5s] [-6db]    use a defined sound; a note/freq/time sets its template f/d, dB = gain
+                            (e.g. `rain 6s`, `lead C3 .5`); generators without f/d use the template
+
+VALUES  units decide which parameter a value fills, so order is free when units are given
+  freq  440 440hz 2k C4 F#3 Bb2 *2(=2×template freq)   time  .5 .5s 300ms 2b(beats) 1bar 16th 8th *1(=template dur)
+  gain  .5 -6db 50%          sweep  200>2k  (over the whole sound; freqs glide exponentially)
+  150>40:.08  sweep done by .08s then hold      1>0>1  multi-point      500~2k@4  LFO between at 4Hz
+  key=val or `key val` names a param: delay fb .6 · lp cutoff 2k res 4 · sine 440 for 2s volume -6db
+  (aliases: freq cutoff dur length volume attack decay sustain release res feedback wet time ...;
+   fillers for/with/of/and/the are ignored)      chords: saw C3,E3,G3 2s   (template default 440Hz, 1s)
+
+SEQUENCING
+  pat x...x...x.x.x... kick        16th steps (step=8th, swing=.2). x=hit X=accent 1-9=velocity .=rest
+  pat "k.h.s.h. k.khs.h." k=kick h=hat s=snare    letters map sounds (UPPER=accent), spaces/| ignored
+  notes pluck C4 E G C5:2 . Bb4:.5  instrument + notes; :n = n steps (step=1b default, step=8th);
+                                   octave carries over; . rest; C4,E4,G4 chord; gate=.8 tr=-12
+  then / @ / repeat n every / chop n order...    arrange. A pattern's length = steps×step (good for repeat).
+  Instruments are templates: lead = saw | lp *4 | adsr .01 .1 .6 .1   then   notes lead C3 Eb G
+  Effect chains are reusable too: dirty = dist 3 | lp 2k | verb .3    then   sound | dirty
+
+REPORT  peak/rms dB, centroid (brightness), pitch estimate, stereo width, an amp sparkline
+        (dB, time →) and band energies sub..air. `info` adds a band×time spectrogram.
+        Output over 0dBFS is scaled down automatically (clip-guard) and reported.
+
+EXAMPLE
+  bpm 128
+  boom =
+    sine 120>40:.1 .6 | env .002 .55
+    noise brown .8 | lp 900>100 | env .002 .7 | vol .6
+    | dist 2 | verb .5 .2
+  pat x...x...x...x... kick | repeat 2
+  pat ....x.......x... clap | repeat 2
+  notes bassline step=8th C2 C C Eb . C G1 Bb1 | repeat 2
+  boom @ 1bar
+  | comp -12db 3
+  out track.wav

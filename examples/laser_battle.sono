@@ -1,0 +1,11 @@
+# layered sci-fi blaster: body sweep + noisy transient + sub thump + metallic ring, then echoes
+blaster =
+  saw 2400>180:.18 .22 uni=3 det=30 | lp 6k>800 | env .001 .2
+  noise .05 | bp 4k 1.5 | env .0005 .04 | vol .6
+  sine 90>40 .15 | env .001 .14 | vol .7
+  fm 1200 .3 r=1.41 i=4>0 | env .001 .25 | vol .2
+  | dist 2 | delay .09 .35 .3 pp=1 | verb .3 .15
+blaster
+blaster C5 @ .35 | pitch 3 | pan -.6
+blaster @ .6 | pitch -2 | pan .6
+out laser_battle.wav

@@ -1,0 +1,7 @@
+bpm 96
+pat "k..k ..k. k... ..k." k=kick | repeat 4
+pat "....s.......s..S" s=snare | repeat 4
+pat x.x.x.x.x.x.x5x. hat swing=.15 | pan .3 | repeat 4
+pat ..............x. ohat | repeat 4 | pan -.3
+| comp -14db 3 | norm -1db
+out drums.wav

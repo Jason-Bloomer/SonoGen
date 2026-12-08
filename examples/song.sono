@@ -1,0 +1,12 @@
+bpm 110
+chords = notes warm step=1bar C3,E3,G3,B3 A2,C3,E3,G3 F2,A2,C3,E3 G2,B2,D3,F3
+mel = notes bell step=8th E5 . G . B:2 A . G E . D:2 C:3 . . G4 A C5:2 . E:4 . . . | delay 3/8b .35 .3 | verb .5 .25
+bassl = notes bassline step=8th C2 . C . C C Bb1 . A1 . A . A A G . F1 . F . F F E . G1 . G . G A B .
+chords | vol .8
+mel
+bassl
+pat x...x...x...x... kick | repeat 4
+pat ....x.......x... clap | repeat 4 | verb .4 .2
+pat ..x...x...x...x. hat | repeat 4
+| comp -16db 3
+out song.wav

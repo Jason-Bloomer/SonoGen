@@ -1,0 +1,64 @@
+# built-in presets — written in sono itself. Redefine any name to override.
+# drums
+kick =
+  sine 160>48:.09 .45 | env .002 .42 | vol .85
+  noise .015 | hp 3k | env .001 .012 | vol .2
+kick808 = sine 110>45:.12 1.2 | env .002 1.1 | dist 1.3
+snare =
+  tri 240>170:.04 .2 | env .001 .12 | vol .5
+  noise .25 | hp 1200 | lp 9k | env .001 .17 | vol .45
+clap =
+  noise .04 | env .001 .009 | repeat 3 .011
+  noise .25 | env .001 .16 @ .022
+  | bp 1300 1.5 | vol 1.6
+hat = noise .08 | hp 8k | env .001 .045 | vol .45
+ohat = noise .45 | hp 7k | env .002 .4 | vol .4
+tom =
+  sine 160>95:.15 .45 | env .002 .4
+  noise .05 | lp 3k | env .001 .03 | vol .2
+rim = (tri 1700 .03 + noise .03 | bp 2500 3) | env .0005 .025 | vol .7
+crash = noise 2 | hp 3500 | env .002 1.9 | vol .35 | wide
+cowbell = (square 545 .3 + square 815 .3) | bp 800 1.5 | env .001 .28 | vol .45
+
+# game / ui
+blip = square 880 .08 | env .001 .07 | vol .4
+click = noise .004 | hp 2k | env .0002 .003 | vol .6
+coin = (square B5 .07 then square E6 .4 | env .001 .38) | vol .35
+jump = square 180>620 .22 | fade out .05 | vol .35
+laser = saw 1800>120 .25 | lp 5k | env .002 .24 | vol .5
+zap =
+  square 1200>80:.15 .18 | env .001 .17
+  noise .1 | bp 3k>500 2 | env .001 .09 | vol .4
+  | vol .5
+powerup = square C5>C7 .5 | trem 18 .5 | fade out .1 | vol .35
+hurt = (square 300>90 .25 + noise .25 | lp 2k) | crush 6 | env .002 .24 | vol .4
+alarm = square 880~1320@3 1.5 | lp 3k | vol .35
+
+# cinematic / ambience
+explosion =
+  noise brown 2.5 | lp 1500>60 | env .005 2.4 | vol 1.4
+  sine 65>28 1.2 | env .002 1.1 | vol .9
+  noise .3 | lp 4k | env .001 .25 | vol .5
+  noise crackle 1.5 | hp 1k | env .01 1.4 | vol .6
+  | dist 1.6 | verb .7 .25 | vol .75
+whoosh = noise pink 1.2 | bp 250>3k>250 2.5 | vol 0>1>0 | pan -.8>.8
+riser =
+  noise pink 3 | bp 400>6k 3
+  saw 110>880 3 | lp 300>8k | vol .25
+  | vol 0>1 | fade out .05
+thud = sine 90>40 .3 | env .001 .28 | lp 400
+ufo = sine 600~900@7 2 | vib 9 .8 | trem 5 .3 | fade in .2 out .3 | vol .5
+# rain / wind follow a requested length:  rain 6s, wind 10s
+rain =
+  noise crackle *1 | hp 2k | lp 9k | vol 1.6
+  noise pink *1 | hp 1500 | lp 7k | vol .12
+  | wide 2
+wind = noise pink *1 | bp 300~900@.2 2 | vol .3~1@.15 | fade in .3 out .3 | wide
+
+# instruments (templates: frequency/duration come from `notes` or a reference like `lead C4 .5`)
+lead = saw uni=3 det=12 | lp *4 2 | adsr .01 .1 .6 .08 | vol .4
+bassline = saw | lp *3>*1.2 1.5 | adsr .005 .1 .5 .05 | vol .5
+warm = saw uni=5 det=25 | lp *3 | adsr .4 .3 .8 .6 | chorus | vol .3
+bell = fm r=3.5 i=6>0 | env .002 *1 | vol .4
+keys = (tri + sine *2 v=.3) | adsr .005 .2 .4 .15 | vol .4
+string = pluck b=.7 | vol .7

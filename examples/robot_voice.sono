@@ -1,0 +1,5 @@
+# a talking robot: buzzy source through sweeping vowel formants
+robot = saw 110~125@3 1.6 uni=2 det=8 | formant a>e>i>o>u q=10 | crush 10 | ring 60 .3 | adsr .02 .1 .9 .1
+robot
+robot @ 1.7 | tune -5 | formant o>a q=8
+out robot_voice.wav
